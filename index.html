@@ -226,6 +226,87 @@
   .narx em{font-family:'Manrope',sans-serif;font-style:normal;font-weight:700;font-size:.78rem;color:var(--xira);margin-left:2px}
   .menyu-izoh{margin-top:30px;text-align:center;color:var(--xira);font-size:.92rem}
 
+  /* Bo‘lim tugmalari */
+  .filtr{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .filtr button{
+    font-weight:800;font-size:.95rem;padding:10px 20px;border-radius:99px;border:0;cursor:pointer;
+    background:transparent;color:var(--xira);box-shadow:inset 0 0 0 1.5px rgba(245,238,221,.2);
+    transition:background .2s,color .2s,box-shadow .2s;
+  }
+  .filtr button:hover{color:var(--oltin);box-shadow:inset 0 0 0 1.5px var(--oltin)}
+  .filtr button.faol{background:var(--oltin-grad);color:var(--qora);box-shadow:0 8px 22px rgba(212,166,42,.28)}
+  .menyu-grid.bitta{grid-template-columns:minmax(0,440px);justify-content:center}
+  .menyu-grid.bitta .kategoriya{grid-column:auto}
+  [hidden]{display:none!important}
+
+  /* «Savatga» tugmasi */
+  .savatga{
+    display:flex;width:max-content;margin-top:8px;border:1px solid var(--chiziq);background:rgba(212,166,42,.1);color:var(--oltin);
+    font-weight:800;font-size:.78rem;padding:7px 11px;border-radius:99px;cursor:pointer;white-space:nowrap;
+    transition:background .2s,color .2s;
+  }
+  .savatga:hover,.savatga.qoshildi{background:var(--oltin-grad);color:var(--qora);border-color:transparent}
+
+  /* Savat */
+  .savat{
+    margin-top:34px;background:var(--qora);border:1px solid var(--chiziq);border-radius:var(--radius);
+    padding:28px;position:relative;overflow:hidden;scroll-margin-top:96px;
+  }
+  .savat::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--oltin-grad)}
+  .savat-bosh{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
+  .savat-bosh h3{font-size:1.6rem;text-transform:uppercase}
+  .savat-soni{font-size:.85rem;font-weight:800;color:var(--oltin);border:1px solid var(--chiziq);border-radius:99px;padding:4px 12px;white-space:nowrap}
+  .savat-bosh-txt{color:var(--xira);padding:14px 0}
+  .savat-royxat{list-style:none}
+  .savat-qator{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px dashed rgba(245,238,221,.12)}
+  .savat-qator .s-nom{flex:1;font-weight:700;min-width:0}
+  .savat-qator .s-nom small{display:block;font-weight:600;font-size:.8rem;color:var(--xira)}
+  .miqdor{display:flex;align-items:center;gap:4px;border:1px solid var(--chiziq);border-radius:99px;padding:3px}
+  .miqdor button{
+    width:32px;height:32px;border-radius:50%;border:0;cursor:pointer;font-weight:800;font-size:1.15rem;line-height:1;
+    background:rgba(212,166,42,.12);color:var(--oltin);transition:background .2s,color .2s;
+  }
+  .miqdor button:hover{background:var(--oltin-grad);color:var(--qora)}
+  .miqdor output{min-width:26px;text-align:center;font-weight:800}
+  .s-summa{font-family:'Anton',sans-serif;font-size:1.1rem;color:var(--oltin);white-space:nowrap;min-width:110px;text-align:right;letter-spacing:.02em}
+  .savat-oyoq{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:20px}
+  .jami{font-weight:700;color:var(--xira)}
+  .jami b{font-family:'Anton',sans-serif;font-weight:400;font-size:1.8rem;color:var(--oltin);margin-left:8px;letter-spacing:.02em}
+  .savat-tugmalar{display:flex;gap:10px;flex-wrap:wrap}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+  /* Suzuvchi savat tugmasi */
+  .savat-suz{
+    position:fixed;right:20px;bottom:20px;z-index:55;display:flex;align-items:center;gap:10px;
+    padding:13px 20px;border-radius:99px;background:var(--oltin-grad);color:var(--qora);font-weight:800;
+    box-shadow:0 14px 34px rgba(0,0,0,.55);transition:transform .2s;
+  }
+  .savat-suz:hover{transform:translateY(-2px)}
+  .savat-suz.yashir{opacity:0;visibility:hidden;transform:translateY(12px)}
+  .savat-suz{transition:transform .2s,opacity .2s,visibility .2s}
+  .savat-suz .belgi{background:var(--qora);color:var(--oltin);border-radius:99px;padding:1px 9px;font-size:.85rem}
+
+  /* Buyurtma oynasi */
+  .oyna{
+    position:fixed;inset:0;z-index:100;background:rgba(6,5,4,.88);display:flex;align-items:center;justify-content:center;
+    padding:20px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s;
+  }
+  .oyna.ochiq{opacity:1;visibility:visible}
+  .oyna-ich{
+    width:min(480px,100%);max-height:100%;overflow:auto;background:var(--qora-2);border:1px solid var(--chiziq);
+    border-radius:var(--radius);padding:30px 28px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  .oyna-ich h3{font-size:1.8rem;text-transform:uppercase;margin-bottom:14px}
+  .oyna-ich .lb-yop{top:14px;right:14px;width:40px;height:40px;font-size:1.1rem}
+  .b-royxat{list-style:none;margin-bottom:14px}
+  .b-royxat li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(245,238,221,.12)}
+  .b-royxat li span:last-child{color:var(--oltin);font-weight:800;white-space:nowrap}
+  .b-jami{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;margin-bottom:22px}
+  .b-jami b{font-family:'Anton',sans-serif;font-weight:400;font-size:1.6rem;color:var(--oltin)}
+  .b-tel{text-align:center;border:1px solid var(--chiziq);border-radius:16px;padding:18px;background:rgba(212,166,42,.06)}
+  .b-tel p{color:var(--xira);font-size:.95rem;margin-bottom:12px}
+  .b-tel .btn{width:100%;font-size:1.2rem}
+
   /* ---------- Filiallar ---------- */
   .filial-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:26px;align-items:start}
   .filiallar{display:grid;gap:14px}
@@ -306,6 +387,14 @@
     .filial-tugmalar .btn{flex:1 1 auto;padding:10px 12px}
     .xarita{height:280px}
     footer{padding-bottom:100px}
+    .savat{padding:22px 16px}
+    .savat-qator{flex-wrap:wrap;gap:10px}
+    .savat-qator .s-nom{flex:1 1 100%}
+    .savat-qator .s-summa{flex:1;min-width:0}
+    .savat-oyoq,.savat-tugmalar{flex-direction:column;align-items:stretch}
+    .savat-tugmalar .btn{width:100%}
+    .savat-suz{right:12px;bottom:84px}
+    .oyna-ich{padding:26px 18px}
     .tel-panel{
       display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:60;
       justify-content:center;align-items:center;gap:10px;padding:16px;border-radius:16px;
@@ -444,6 +533,13 @@
         <a href="#filiallar" class="btn btn-oltin">📞 Buyurtma berish</a>
       </div>
 
+      <div class="filtr" role="group" aria-label="Menyu bo‘limlari">
+        <button type="button" class="faol" data-bolim="hammasi" aria-pressed="true">Hammasi</button>
+        <button type="button" data-bolim="burger" aria-pressed="false">🍔 Burgerlar</button>
+        <button type="button" data-bolim="lavash" aria-pressed="false">🌯 Lavash</button>
+        <button type="button" data-bolim="ichimlik" aria-pressed="false">🥤 Ichimliklar</button>
+      </div>
+
       <div class="menyu-grid">
         <!-- 1-kategoriya -->
         <div class="kategoriya chiq">
@@ -452,10 +548,10 @@
             <h3>Burgerlar va haggilar</h3>
           </div>
           <ul class="taomlar">
-            <li class="taom"><span class="taom-nom">Chizburger<small>klassik</small></span><span class="nuqta"></span><span class="narx">34 000 <em>so‘m</em></span></li>
-            <li class="taom"><span class="taom-nom">Haggi</span><span class="nuqta"></span><span class="narx">36 000 <em>so‘m</em></span></li>
-            <li class="taom"><span class="taom-nom">Big Haggi</span><span class="nuqta"></span><span class="narx">40 000 <em>so‘m</em></span></li>
-            <li class="taom"><span class="taom-nom">Double Chizburger</span><span class="nuqta"></span><span class="narx">42 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-bolim="burger" data-narx="34000"><span class="taom-nom">Chizburger<small>klassik</small></span><span class="nuqta"></span><span class="narx">34 000 <em>so‘m</em></span></li>
+            <li class="taom" data-bolim="burger" data-narx="36000"><span class="taom-nom">Haggi</span><span class="nuqta"></span><span class="narx">36 000 <em>so‘m</em></span></li>
+            <li class="taom" data-bolim="burger" data-narx="40000"><span class="taom-nom">Big Haggi</span><span class="nuqta"></span><span class="narx">40 000 <em>so‘m</em></span></li>
+            <li class="taom" data-bolim="burger" data-narx="42000"><span class="taom-nom">Double Chizburger</span><span class="nuqta"></span><span class="narx">42 000 <em>so‘mdan</em></span></li>
           </ul>
         </div>
 
@@ -466,10 +562,10 @@
             <h3>Lavash, doner va hot-doglar</h3>
           </div>
           <ul class="taomlar">
-            <li class="taom"><span class="taom-nom">Klassik lavash<small>go‘shtli</small></span><span class="nuqta"></span><span class="narx">32 000 <em>so‘mdan</em></span></li>
-            <li class="taom"><span class="taom-nom">Myasnoy doner</span><span class="nuqta"></span><span class="narx">34 000 <em>so‘mdan</em></span></li>
-            <li class="taom"><span class="taom-nom">Qazili hot-dog</span><span class="nuqta"></span><span class="narx">28 000 <em>so‘mdan</em></span></li>
-            <li class="taom"><span class="taom-nom">Klab sendvich</span><span class="nuqta"></span><span class="narx">32 000 <em>so‘m</em></span></li>
+            <li class="taom" data-bolim="lavash" data-narx="32000"><span class="taom-nom">Klassik lavash<small>go‘shtli</small></span><span class="nuqta"></span><span class="narx">32 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-bolim="lavash" data-narx="34000"><span class="taom-nom">Myasnoy doner</span><span class="nuqta"></span><span class="narx">34 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-bolim="lavash" data-narx="28000"><span class="taom-nom">Qazili hot-dog</span><span class="nuqta"></span><span class="narx">28 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-bolim="lavash" data-narx="32000"><span class="taom-nom">Klab sendvich</span><span class="nuqta"></span><span class="narx">32 000 <em>so‘m</em></span></li>
           </ul>
         </div>
 
@@ -480,10 +576,27 @@
             <h3>Qo‘shimcha va ichimliklar</h3>
           </div>
           <ul class="taomlar">
-            <li class="taom"><span class="taom-nom">Fri kartoshkasi</span><span class="nuqta"></span><span class="narx">14 000 <em>so‘mdan</em></span></li>
-            <li class="taom"><span class="taom-nom">Smash Moxito</span><span class="nuqta"></span><span class="narx">15 000 <em>so‘m</em></span></li>
-            <li class="taom"><span class="taom-nom">Salqin ichimliklar<small>Coca-Cola, Pepsi 0,5 l</small></span><span class="nuqta"></span><span class="narx">8 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-bolim="qoshimcha" data-narx="14000"><span class="taom-nom">Fri kartoshkasi</span><span class="nuqta"></span><span class="narx">14 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-bolim="ichimlik" data-narx="15000"><span class="taom-nom">Smash Moxito</span><span class="nuqta"></span><span class="narx">15 000 <em>so‘m</em></span></li>
+            <li class="taom" data-bolim="ichimlik" data-narx="8000"><span class="taom-nom">Salqin ichimliklar<small>Coca-Cola, Pepsi 0,5 l</small></span><span class="nuqta"></span><span class="narx">8 000 <em>so‘mdan</em></span></li>
           </ul>
+        </div>
+      </div>
+
+      <!-- Savat -->
+      <div class="savat" id="savat" aria-live="polite">
+        <div class="savat-bosh">
+          <h3>🛒 Savat</h3>
+          <span class="savat-soni" id="savat-soni">0 ta taom</span>
+        </div>
+        <p class="savat-bosh-txt" id="savat-bosh">Savat hozircha bo‘sh. Menyudan taom tanlab, «Savatga» tugmasini bosing.</p>
+        <ul class="savat-royxat" id="savat-royxat"></ul>
+        <div class="savat-oyoq">
+          <p class="jami">Jami:<b id="savat-jami">0 so‘m</b></p>
+          <div class="savat-tugmalar">
+            <button type="button" class="btn btn-chiziq" id="savat-tozala">Savatni tozalash</button>
+            <button type="button" class="btn btn-oltin" id="buyurtma-ber">📞 Buyurtma berish</button>
+          </div>
         </div>
       </div>
 
@@ -590,6 +703,23 @@
   <p class="lb-izoh" id="lb-izoh"></p>
 </div>
 
+<!-- Buyurtma oynasi -->
+<div class="oyna" id="buyurtma-oyna" role="dialog" aria-modal="true" aria-labelledby="buyurtma-sarlavha">
+  <div class="oyna-ich">
+    <button type="button" class="lb-btn lb-yop" aria-label="Yopish">✕</button>
+    <h3 id="buyurtma-sarlavha">Buyurtmangiz</h3>
+    <ul class="b-royxat" id="b-royxat"></ul>
+    <div class="b-jami"><span>Jami:</span><b id="b-jami">0 so‘m</b></div>
+    <div class="b-tel">
+      <p>Buyurtmani tasdiqlash uchun qo‘ng‘iroq qiling:</p>
+      <a href="tel:+998901234567" class="btn btn-oltin">📞 +998 90 123 45 67</a>
+    </div>
+  </div>
+</div>
+
+<!-- Suzuvchi savat tugmasi -->
+<a href="#savat" class="savat-suz" id="savat-suz" hidden>🛒 Savat <span class="belgi" id="suz-soni">0</span> <span id="suz-jami">0 so‘m</span></a>
+
 <!-- Telefonda doim ko‘rinib turadigan tugma -->
 <a href="#filiallar" class="tel-panel">📞 Filialga qo‘ng‘iroq qilish</a>
 
@@ -666,6 +796,153 @@
     if (e.key === 'ArrowLeft') korsat(joriy - 1);
     if (e.key === 'ArrowRight') korsat(joriy + 1);
   });
+
+  // ===== Menyu bo‘limlari (filtr) =====
+  const menyuGrid = document.querySelector('.menyu-grid');
+  const kategoriyalar = [...document.querySelectorAll('.kategoriya')];
+  const filtrTugmalar = document.querySelectorAll('.filtr button');
+  filtrTugmalar.forEach(t => t.addEventListener('click', () => {
+    const bolim = t.dataset.bolim;
+    filtrTugmalar.forEach(x => { const f = x === t; x.classList.toggle('faol', f); x.setAttribute('aria-pressed', f); });
+    let korinadi = 0;
+    kategoriyalar.forEach(k => {
+      let bor = false;
+      k.querySelectorAll('.taom').forEach(taom => {
+        const mos = bolim === 'hammasi' || taom.dataset.bolim === bolim;
+        taom.hidden = !mos;
+        if (mos) bor = true;
+      });
+      k.hidden = !bor;
+      if (bor) { korinadi++; k.classList.add('korindi'); }
+    });
+    menyuGrid.classList.toggle('bitta', korinadi === 1);
+  }));
+
+  // ===== Savat =====
+  const somFormat = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' so‘m';
+  const taomNomi = li => li.querySelector('.taom-nom').firstChild.textContent.trim();
+  const taomIzohi = li => { const s = li.querySelector('.taom-nom small'); return s ? s.textContent : ''; };
+  const taomlar = [...document.querySelectorAll('.taom')].map((li, i) => ({
+    id: 't' + i, nom: taomNomi(li), izoh: taomIzohi(li), narx: Number(li.dataset.narx), li
+  }));
+  const taomById = Object.fromEntries(taomlar.map(t => [t.id, t]));
+
+  let savat = {};
+  try { savat = JSON.parse(localStorage.getItem('smash-savat')) || {}; } catch (e) { savat = {}; }
+  Object.keys(savat).forEach(id => { if (!taomById[id] || !(savat[id] > 0)) delete savat[id]; });
+
+  const sRoyxat = document.getElementById('savat-royxat');
+  const sBosh = document.getElementById('savat-bosh');
+  const sSoni = document.getElementById('savat-soni');
+  const sJami = document.getElementById('savat-jami');
+  const sTozala = document.getElementById('savat-tozala');
+  const bBer = document.getElementById('buyurtma-ber');
+  const suz = document.getElementById('savat-suz');
+
+  function hisob(){
+    let soni = 0, jami = 0;
+    Object.entries(savat).forEach(([id, q]) => { soni += q; jami += q * taomById[id].narx; });
+    return { soni, jami };
+  }
+
+  function chiz(){
+    sRoyxat.innerHTML = '';
+    Object.entries(savat).forEach(([id, q]) => {
+      const t = taomById[id];
+      const li = document.createElement('li');
+      li.className = 'savat-qator';
+      li.innerHTML =
+        '<span class="s-nom"></span>' +
+        '<span class="miqdor">' +
+          '<button type="button" data-amal="-" aria-label="Kamaytirish">−</button>' +
+          '<output></output>' +
+          '<button type="button" data-amal="+" aria-label="Ko‘paytirish">+</button>' +
+        '</span>' +
+        '<span class="s-summa"></span>';
+      li.querySelector('.s-nom').textContent = t.nom;
+      if (t.izoh) { const sm = document.createElement('small'); sm.textContent = t.izoh + ' · ' + somFormat(t.narx); li.querySelector('.s-nom').appendChild(sm); }
+      else { const sm = document.createElement('small'); sm.textContent = somFormat(t.narx); li.querySelector('.s-nom').appendChild(sm); }
+      li.querySelector('output').textContent = q;
+      li.querySelector('.s-summa').textContent = somFormat(q * t.narx);
+      li.querySelectorAll('.miqdor button').forEach(b => {
+        b.setAttribute('aria-label', (b.dataset.amal === '+' ? 'Ko‘paytirish: ' : 'Kamaytirish: ') + t.nom);
+        b.addEventListener('click', () => ozgartir(id, b.dataset.amal === '+' ? 1 : -1));
+      });
+      sRoyxat.appendChild(li);
+    });
+    const { soni, jami } = hisob();
+    sBosh.hidden = soni > 0;
+    sSoni.textContent = soni + ' ta taom';
+    sJami.textContent = somFormat(jami);
+    sTozala.disabled = bBer.disabled = soni === 0;
+    suz.hidden = soni === 0;
+    document.getElementById('suz-soni').textContent = soni;
+    document.getElementById('suz-jami').textContent = somFormat(jami);
+    try { localStorage.setItem('smash-savat', JSON.stringify(savat)); } catch (e) {}
+  }
+
+  function ozgartir(id, d){
+    savat[id] = (savat[id] || 0) + d;
+    if (savat[id] <= 0) delete savat[id];
+    chiz();
+  }
+
+  taomlar.forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'savatga';
+    b.textContent = '+ Savatga';
+    b.setAttribute('aria-label', t.nom + 'ni savatga qo‘shish');
+    b.addEventListener('click', () => {
+      ozgartir(t.id, 1);
+      b.textContent = '✓ Qo‘shildi';
+      b.classList.add('qoshildi');
+      clearTimeout(b._t);
+      b._t = setTimeout(() => { b.textContent = '+ Savatga'; b.classList.remove('qoshildi'); }, 1100);
+    });
+    t.li.querySelector('.taom-nom').appendChild(b);
+  });
+
+  sTozala.addEventListener('click', () => { savat = {}; chiz(); });
+
+  // ===== Buyurtma oynasi =====
+  const oyna = document.getElementById('buyurtma-oyna');
+  let oynaFokus = null;
+  function oynaOch(){
+    const { jami } = hisob();
+    if (!jami) return;
+    const r = document.getElementById('b-royxat');
+    r.innerHTML = '';
+    Object.entries(savat).forEach(([id, q]) => {
+      const t = taomById[id];
+      const li = document.createElement('li');
+      const a = document.createElement('span'); a.textContent = t.nom + ' × ' + q;
+      const b = document.createElement('span'); b.textContent = somFormat(q * t.narx);
+      li.append(a, b); r.appendChild(li);
+    });
+    document.getElementById('b-jami').textContent = somFormat(jami);
+    oynaFokus = document.activeElement;
+    oyna.classList.add('ochiq');
+    document.body.style.overflow = 'hidden';
+    oyna.querySelector('.lb-yop').focus();
+  }
+  function oynaYop(){
+    oyna.classList.remove('ochiq');
+    document.body.style.overflow = '';
+    if (oynaFokus) oynaFokus.focus();
+  }
+  bBer.addEventListener('click', oynaOch);
+  oyna.querySelector('.lb-yop').addEventListener('click', oynaYop);
+  oyna.addEventListener('click', e => { if (e.target === oyna) oynaYop(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && oyna.classList.contains('ochiq')) oynaYop(); });
+
+  chiz();
+
+  // Savat bo‘limi ekranda ko‘rinsa, suzuvchi tugmani yashirish
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([y]) => suz.classList.toggle('yashir', y.isIntersecting), { threshold: 0.15 })
+      .observe(document.getElementById('savat'));
+  }
 
   // Joriy yil
   document.getElementById('yil').textContent = new Date().getFullYear();
