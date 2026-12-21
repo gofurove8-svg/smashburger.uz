@@ -1120,8 +1120,6 @@
 
     // --- Spamdan oddiy himoya ---
     if (fSayt.value) { muvaffaqiyat(); return; }       // tuzoq maydon to‘ldirilgan — bot
-    const otgan = Date.now() - formaVaqt;
-    if (otgan < CHEK.minVaqt) { xatoKorsat('Juda tez! Ma’lumotlarni tekshirib, bir necha soniyadan so‘ng qayta bosing.', false); return; }
     let oxirgi = 0;
     try { oxirgi = Number(localStorage.getItem(OXIRGI_KALIT)) || 0; } catch (_) {}
     if (Date.now() - oxirgi < CHEK.kutish) {
@@ -1131,9 +1129,17 @@
 
     yuborilmoqda = true;
     holat(true);
-    const boshqaruv = new AbortController();
-    const taymer = setTimeout(() => boshqaruv.abort(), 12000);
+    let taymer = 0;
     try {
+      // Forma ochilgandan kamida 3 soniya o‘tishi kerak (botlar darhol yuboradi).
+      // Brauzer formani avtomatik to‘ldirgan bo‘lsa, xato ko‘rsatmaymiz:
+      // qolgan vaqtni kutib, buyurtmani o‘zimiz yuboramiz.
+      const qoldi = CHEK.minVaqt - (Date.now() - formaVaqt);
+      if (qoldi > 0) await new Promise(r => setTimeout(r, qoldi + 200));
+      const otgan = Date.now() - formaVaqt;
+
+      const boshqaruv = new AbortController();
+      taymer = setTimeout(() => boshqaruv.abort(), 12000);
       const r = await fetch(API_MANZIL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
