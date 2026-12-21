@@ -307,6 +307,40 @@
   .b-tel p{color:var(--xira);font-size:.95rem;margin-bottom:12px}
   .b-tel .btn{width:100%;font-size:1.2rem}
 
+  /* ---------- Buyurtma formasi ---------- */
+  .oyna-ich [hidden]{display:none!important}
+  .bo-forma{display:grid;gap:14px}
+  .maydon{display:grid;gap:6px}
+  .maydon label{font-weight:800;font-size:.9rem}
+  .maydon label span{color:var(--xira);font-weight:600}
+  .maydon input,.maydon textarea{
+    width:100%;font-family:'Manrope',sans-serif;font-weight:600;font-size:1rem;color:var(--matn);
+    background:var(--qora);border:1px solid rgba(245,238,221,.14);border-radius:12px;padding:13px 14px;
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .maydon textarea{min-height:86px;max-height:200px;resize:vertical;line-height:1.5}
+  .maydon input::placeholder,.maydon textarea::placeholder{color:rgba(245,238,221,.35)}
+  .maydon input:focus,.maydon textarea:focus{outline:none;border-color:var(--oltin);box-shadow:0 0 0 3px rgba(212,166,42,.18)}
+  .maydon.xato input,.maydon.xato textarea{border-color:#E5484D;box-shadow:0 0 0 3px rgba(229,72,77,.15)}
+  .xato-matn{color:#FF9A93;font-weight:700;font-size:.82rem}
+  .xato-matn:empty{display:none}
+  .belgilar{justify-self:end;color:var(--xira);font-size:.78rem;font-weight:700}
+  .tuzoq{position:absolute!important;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+  .forma-xato{padding:12px 14px;border-radius:12px;border:1px solid rgba(229,72,77,.5);background:rgba(229,72,77,.1);color:#FFC1BC;font-weight:700;font-size:.92rem}
+  .bo-forma .btn{width:100%;margin-top:2px}
+  .bo-forma .btn[disabled]{opacity:.7;cursor:wait;transform:none}
+  .bo-forma input:disabled,.bo-forma textarea:disabled{opacity:.6}
+  .bo-rahmat{text-align:center;padding:6px 0 4px}
+  .rahmat-ikon{
+    width:78px;height:78px;margin:4px auto 16px;border-radius:50%;background:var(--oltin-grad);color:var(--qora);
+    display:grid;place-items:center;font-size:2.2rem;font-weight:800;box-shadow:0 12px 30px rgba(212,166,42,.35);animation:rahmatPaydo .4s ease;
+  }
+  @keyframes rahmatPaydo{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+  .bo-rahmat h4{font-family:'Anton',sans-serif;font-weight:400;font-size:1.6rem;text-transform:uppercase;line-height:1.15;margin-bottom:10px}
+  .bo-rahmat p{color:var(--xira);margin-bottom:18px}
+  .bo-rahmat p b{color:var(--oltin)}
+  #b-tel{margin-top:16px}
+
   /* ---------- Filiallar ---------- */
   .filial-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:26px;align-items:start}
   .filiallar{display:grid;gap:14px}
@@ -548,10 +582,10 @@
             <h3>Burgerlar va haggilar</h3>
           </div>
           <ul class="taomlar">
-            <li class="taom" data-bolim="burger" data-narx="34000"><span class="taom-nom">Chizburger<small>klassik</small></span><span class="nuqta"></span><span class="narx">34 000 <em>so‘m</em></span></li>
-            <li class="taom" data-bolim="burger" data-narx="36000"><span class="taom-nom">Haggi</span><span class="nuqta"></span><span class="narx">36 000 <em>so‘m</em></span></li>
-            <li class="taom" data-bolim="burger" data-narx="40000"><span class="taom-nom">Big Haggi</span><span class="nuqta"></span><span class="narx">40 000 <em>so‘m</em></span></li>
-            <li class="taom" data-bolim="burger" data-narx="42000"><span class="taom-nom">Double Chizburger</span><span class="nuqta"></span><span class="narx">42 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-id="chizburger" data-bolim="burger" data-narx="34000"><span class="taom-nom">Chizburger<small>klassik</small></span><span class="nuqta"></span><span class="narx">34 000 <em>so‘m</em></span></li>
+            <li class="taom" data-id="haggi" data-bolim="burger" data-narx="36000"><span class="taom-nom">Haggi</span><span class="nuqta"></span><span class="narx">36 000 <em>so‘m</em></span></li>
+            <li class="taom" data-id="big-haggi" data-bolim="burger" data-narx="40000"><span class="taom-nom">Big Haggi</span><span class="nuqta"></span><span class="narx">40 000 <em>so‘m</em></span></li>
+            <li class="taom" data-id="double-chizburger" data-bolim="burger" data-narx="42000"><span class="taom-nom">Double Chizburger</span><span class="nuqta"></span><span class="narx">42 000 <em>so‘mdan</em></span></li>
           </ul>
         </div>
 
@@ -562,10 +596,10 @@
             <h3>Lavash, doner va hot-doglar</h3>
           </div>
           <ul class="taomlar">
-            <li class="taom" data-bolim="lavash" data-narx="32000"><span class="taom-nom">Klassik lavash<small>go‘shtli</small></span><span class="nuqta"></span><span class="narx">32 000 <em>so‘mdan</em></span></li>
-            <li class="taom" data-bolim="lavash" data-narx="34000"><span class="taom-nom">Myasnoy doner</span><span class="nuqta"></span><span class="narx">34 000 <em>so‘mdan</em></span></li>
-            <li class="taom" data-bolim="lavash" data-narx="28000"><span class="taom-nom">Qazili hot-dog</span><span class="nuqta"></span><span class="narx">28 000 <em>so‘mdan</em></span></li>
-            <li class="taom" data-bolim="lavash" data-narx="32000"><span class="taom-nom">Klab sendvich</span><span class="nuqta"></span><span class="narx">32 000 <em>so‘m</em></span></li>
+            <li class="taom" data-id="klassik-lavash" data-bolim="lavash" data-narx="32000"><span class="taom-nom">Klassik lavash<small>go‘shtli</small></span><span class="nuqta"></span><span class="narx">32 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-id="myasnoy-doner" data-bolim="lavash" data-narx="34000"><span class="taom-nom">Myasnoy doner</span><span class="nuqta"></span><span class="narx">34 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-id="qazili-hotdog" data-bolim="lavash" data-narx="28000"><span class="taom-nom">Qazili hot-dog</span><span class="nuqta"></span><span class="narx">28 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-id="klab-sendvich" data-bolim="lavash" data-narx="32000"><span class="taom-nom">Klab sendvich</span><span class="nuqta"></span><span class="narx">32 000 <em>so‘m</em></span></li>
           </ul>
         </div>
 
@@ -576,9 +610,9 @@
             <h3>Qo‘shimcha va ichimliklar</h3>
           </div>
           <ul class="taomlar">
-            <li class="taom" data-bolim="qoshimcha" data-narx="14000"><span class="taom-nom">Fri kartoshkasi</span><span class="nuqta"></span><span class="narx">14 000 <em>so‘mdan</em></span></li>
-            <li class="taom" data-bolim="ichimlik" data-narx="15000"><span class="taom-nom">Smash Moxito</span><span class="nuqta"></span><span class="narx">15 000 <em>so‘m</em></span></li>
-            <li class="taom" data-bolim="ichimlik" data-narx="8000"><span class="taom-nom">Salqin ichimliklar<small>Coca-Cola, Pepsi 0,5 l</small></span><span class="nuqta"></span><span class="narx">8 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-id="fri" data-bolim="qoshimcha" data-narx="14000"><span class="taom-nom">Fri kartoshkasi</span><span class="nuqta"></span><span class="narx">14 000 <em>so‘mdan</em></span></li>
+            <li class="taom" data-id="smash-moxito" data-bolim="ichimlik" data-narx="15000"><span class="taom-nom">Smash Moxito</span><span class="nuqta"></span><span class="narx">15 000 <em>so‘m</em></span></li>
+            <li class="taom" data-id="salqin-ichimlik" data-bolim="ichimlik" data-narx="8000"><span class="taom-nom">Salqin ichimliklar<small>Coca-Cola, Pepsi 0,5 l</small></span><span class="nuqta"></span><span class="narx">8 000 <em>so‘mdan</em></span></li>
           </ul>
         </div>
       </div>
@@ -708,10 +742,49 @@
   <div class="oyna-ich">
     <button type="button" class="lb-btn lb-yop" aria-label="Yopish">✕</button>
     <h3 id="buyurtma-sarlavha">Buyurtmangiz</h3>
-    <ul class="b-royxat" id="b-royxat"></ul>
-    <div class="b-jami"><span>Jami:</span><b id="b-jami">0 so‘m</b></div>
-    <div class="b-tel">
-      <p>Buyurtmani tasdiqlash uchun qo‘ng‘iroq qiling:</p>
+    <div id="b-buyurtma">
+      <ul class="b-royxat" id="b-royxat"></ul>
+      <div class="b-jami"><span>Jami:</span><b id="b-jami">0 so‘m</b></div>
+    </div>
+
+    <!-- Buyurtma formasi (Telegram'ga yuboriladi) -->
+    <form class="bo-forma" id="bo-forma" novalidate>
+      <div class="maydon">
+        <label for="f-ism">Ismingiz *</label>
+        <input id="f-ism" name="ism" type="text" autocomplete="name" maxlength="50" placeholder="Masalan: Aziz" required aria-describedby="x-ism">
+        <small class="xato-matn" id="x-ism"></small>
+      </div>
+      <div class="maydon">
+        <label for="f-tel">Telefon raqamingiz *</label>
+        <input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="+998 90 123 45 67" required aria-describedby="x-tel">
+        <small class="xato-matn" id="x-tel"></small>
+      </div>
+      <div class="maydon">
+        <label for="f-izoh">Manzil yoki izoh <span>(ixtiyoriy)</span></label>
+        <textarea id="f-izoh" name="izoh" rows="3" maxlength="300" placeholder="Masalan: Chilonzor 9-mavze, 12-uy yoki «piyozsiz bo‘lsin»" aria-describedby="x-izoh izoh-hisob"></textarea>
+        <small class="belgilar" id="izoh-hisob"><span id="izoh-soni">0</span> / 300</small>
+        <small class="xato-matn" id="x-izoh"></small>
+      </div>
+      <!-- Spamga qarshi: odam ko‘rmaydigan maydon. Uni bot to‘ldiradi. -->
+      <div class="tuzoq" aria-hidden="true">
+        <label for="f-sayt">Bu maydonni bo‘sh qoldiring</label>
+        <input id="f-sayt" name="sayt" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <p class="forma-xato" id="forma-xato" role="alert" hidden></p>
+      <button type="submit" class="btn btn-oltin" id="bo-yubor">📨 Yuborish</button>
+    </form>
+
+    <!-- Muvaffaqiyatli yuborilganda -->
+    <div class="bo-rahmat" id="bo-rahmat" role="status" hidden>
+      <div class="rahmat-ikon" aria-hidden="true">✓</div>
+      <h4>Rahmat! Buyurtmangiz qabul qilindi</h4>
+      <p id="rahmat-matn">Tez orada siz bilan bog‘lanamiz.</p>
+      <button type="button" class="btn btn-chiziq" id="rahmat-yop">Yopish</button>
+    </div>
+
+    <!-- Xato bo‘lsa ko‘rinadi -->
+    <div class="b-tel" id="b-tel" hidden>
+      <p id="b-tel-matn">Telefon orqali buyurtma bering:</p>
       <a href="tel:+998901234567" class="btn btn-oltin">📞 +998 90 123 45 67</a>
     </div>
   </div>
@@ -823,7 +896,7 @@
   const taomNomi = li => li.querySelector('.taom-nom').firstChild.textContent.trim();
   const taomIzohi = li => { const s = li.querySelector('.taom-nom small'); return s ? s.textContent : ''; };
   const taomlar = [...document.querySelectorAll('.taom')].map((li, i) => ({
-    id: 't' + i, nom: taomNomi(li), izoh: taomIzohi(li), narx: Number(li.dataset.narx), li
+    id: 't' + i, kod: li.dataset.id, nom: taomNomi(li), izoh: taomIzohi(li), narx: Number(li.dataset.narx), li
   }));
   const taomById = Object.fromEntries(taomlar.map(t => [t.id, t]));
 
@@ -905,9 +978,51 @@
 
   sTozala.addEventListener('click', () => { savat = {}; chiz(); });
 
-  // ===== Buyurtma oynasi =====
+  // ===== Buyurtma oynasi (forma → Netlify funksiyasi → Telegram) =====
   const oyna = document.getElementById('buyurtma-oyna');
-  let oynaFokus = null;
+  const bBuyurtma = document.getElementById('b-buyurtma');
+  const boForma = document.getElementById('bo-forma');
+  const boRahmat = document.getElementById('bo-rahmat');
+  const bTel = document.getElementById('b-tel');
+  const formaXato = document.getElementById('forma-xato');
+  const yuborBtn = document.getElementById('bo-yubor');
+  const fIsm = document.getElementById('f-ism');
+  const fTel = document.getElementById('f-tel');
+  const fIzoh = document.getElementById('f-izoh');
+  const fSayt = document.getElementById('f-sayt');
+  const izohSoni = document.getElementById('izoh-soni');
+
+  const API_MANZIL = '/api/buyurtma';               // netlify/functions/buyurtma.mjs
+  const OXIRGI_KALIT = 'smash-burger-oxirgi-buyurtma';
+  const CHEK = { ismMin: 2, ismMax: 50, izohMax: 300, minVaqt: 3000, kutish: 60000 };
+  let oynaFokus = null, formaVaqt = 0, yuborilmoqda = false;
+
+  function telTozala(qiymat){
+    let r = String(qiymat).replace(/\D/g, '');
+    if (r.length === 9) r = '998' + r;
+    return /^998\d{9}$/.test(r) ? r : null;
+  }
+  const telKorinish = r => '+' + r.slice(0,3) + ' ' + r.slice(3,5) + ' ' + r.slice(5,8) + ' ' + r.slice(8,10) + ' ' + r.slice(10,12);
+
+  function maydonXato(input, xatoId, matn){
+    input.closest('.maydon').classList.toggle('xato', !!matn);
+    input.setAttribute('aria-invalid', matn ? 'true' : 'false');
+    document.getElementById(xatoId).textContent = matn || '';
+  }
+  function xatolarniTozala(){
+    maydonXato(fIsm, 'x-ism', ''); maydonXato(fTel, 'x-tel', ''); maydonXato(fIzoh, 'x-izoh', '');
+    formaXato.hidden = true; formaXato.textContent = '';
+    bTel.hidden = true;
+  }
+  function xatoKorsat(matn, telBilan){
+    formaXato.textContent = matn;
+    formaXato.hidden = false;
+    if (telBilan) {
+      bTel.hidden = false;
+      requestAnimationFrame(() => bTel.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+    }
+  }
+
   function oynaOch(){
     const { jami } = hisob();
     if (!jami) return;
@@ -921,6 +1036,11 @@
       li.append(a, b); r.appendChild(li);
     });
     document.getElementById('b-jami').textContent = somFormat(jami);
+    bBuyurtma.hidden = false;
+    boForma.hidden = false;
+    boRahmat.hidden = true;
+    xatolarniTozala();
+    formaVaqt = Date.now();
     oynaFokus = document.activeElement;
     oyna.classList.add('ochiq');
     document.body.style.overflow = 'hidden';
@@ -929,10 +1049,123 @@
   function oynaYop(){
     oyna.classList.remove('ochiq');
     document.body.style.overflow = '';
-    if (oynaFokus) oynaFokus.focus();
+    if (oynaFokus && document.body.contains(oynaFokus) && oynaFokus.offsetParent !== null) oynaFokus.focus();
   }
+
+  // Formani tekshirish: bo‘sh yoki juda uzun bo‘lsa yubormaymiz
+  function tekshir(){
+    const ism = fIsm.value.replace(/\s+/g, ' ').trim();
+    const izoh = fIzoh.value.replace(/\r/g, '').replace(/\n{3,}/g, '\n\n').trim();
+    const tel = telTozala(fTel.value);
+    let birinchi = null, x = '';
+
+    if (!ism) x = 'Ismingizni kiriting.';
+    else if (ism.length < CHEK.ismMin) x = 'Ism kamida 2 ta harfdan iborat bo‘lsin.';
+    else if (ism.length > CHEK.ismMax) x = 'Ism 50 ta belgidan oshmasin.';
+    else if (!/\p{L}/u.test(ism)) x = 'Ismda harflar bo‘lishi kerak.';
+    maydonXato(fIsm, 'x-ism', x); if (x && !birinchi) birinchi = fIsm;
+
+    x = '';
+    if (!fTel.value.trim()) x = 'Telefon raqamingizni kiriting.';
+    else if (!tel) x = 'Raqamni to‘g‘ri kiriting, masalan: +998 90 123 45 67';
+    maydonXato(fTel, 'x-tel', x); if (x && !birinchi) birinchi = fTel;
+
+    x = '';
+    if (izoh.length > CHEK.izohMax) x = 'Izoh 300 ta belgidan oshmasin.';
+    maydonXato(fIzoh, 'x-izoh', x); if (x && !birinchi) birinchi = fIzoh;
+
+    if (birinchi) { birinchi.focus(); return null; }
+    return { ism, telefon: tel, izoh };
+  }
+
+  function holat(yuborishda){
+    yuborBtn.disabled = yuborishda;
+    yuborBtn.textContent = yuborishda ? '⏳ Yuborilmoqda…' : '📨 Yuborish';
+    [fIsm, fTel, fIzoh].forEach(el => { el.disabled = yuborishda; });
+  }
+
+  function muvaffaqiyat(tel){
+    savat = {}; chiz();                                 // savatni tozalash
+    fIzoh.value = ''; izohSoni.textContent = '0';
+    bBuyurtma.hidden = true;
+    boForma.hidden = true;
+    bTel.hidden = true;
+    const p = document.getElementById('rahmat-matn');
+    p.textContent = 'Tez orada siz bilan bog‘lanamiz.';
+    if (tel) {
+      p.append(document.createElement('br'), 'Raqamingiz: ');
+      const b = document.createElement('b'); b.textContent = telKorinish(tel); p.append(b);
+    }
+    boRahmat.hidden = false;
+    document.getElementById('rahmat-yop').focus();
+  }
+
+  fIzoh.addEventListener('input', () => { izohSoni.textContent = fIzoh.value.length; });
+  fTel.addEventListener('blur', () => { const t = telTozala(fTel.value); if (t) fTel.value = telKorinish(t); });
+  [fIsm, fTel, fIzoh].forEach(el => el.addEventListener('input', () => {
+    if (el.closest('.maydon').classList.contains('xato')) maydonXato(el, { 'f-ism': 'x-ism', 'f-tel': 'x-tel', 'f-izoh': 'x-izoh' }[el.id], '');
+  }));
+
+  boForma.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (yuborilmoqda) return;
+    formaXato.hidden = true;
+    bTel.hidden = true;
+
+    const malumot = tekshir();
+    if (!malumot) return;
+
+    const yuboriladigan = Object.entries(savat).map(([id, q]) => ({ id: taomById[id].kod, soni: q }));
+    if (!yuboriladigan.length) { xatoKorsat('Savat bo‘sh. Avval menyudan taom tanlang.', false); return; }
+
+    // --- Spamdan oddiy himoya ---
+    if (fSayt.value) { muvaffaqiyat(); return; }       // tuzoq maydon to‘ldirilgan — bot
+    const otgan = Date.now() - formaVaqt;
+    if (otgan < CHEK.minVaqt) { xatoKorsat('Juda tez! Ma’lumotlarni tekshirib, bir necha soniyadan so‘ng qayta bosing.', false); return; }
+    let oxirgi = 0;
+    try { oxirgi = Number(localStorage.getItem(OXIRGI_KALIT)) || 0; } catch (_) {}
+    if (Date.now() - oxirgi < CHEK.kutish) {
+      xatoKorsat('Siz hozirgina buyurtma yubordingiz. Iltimos, 1 daqiqadan so‘ng qayta urinib ko‘ring.', true);
+      return;
+    }
+
+    yuborilmoqda = true;
+    holat(true);
+    const boshqaruv = new AbortController();
+    const taymer = setTimeout(() => boshqaruv.abort(), 12000);
+    try {
+      const r = await fetch(API_MANZIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ism: malumot.ism, telefon: malumot.telefon, izoh: malumot.izoh, taomlar: yuboriladigan, sayt: fSayt.value, t: otgan }),
+        signal: boshqaruv.signal
+      });
+      let jav = {};
+      try { jav = await r.json(); } catch (_) {}
+      if (!r.ok || !jav.ok) {
+        const x = new Error(jav.xato || 'Buyurtmani yuborib bo‘lmadi.');
+        x.serverdan = true;
+        throw x;
+      }
+      try { localStorage.setItem(OXIRGI_KALIT, String(Date.now())); } catch (_) {}
+      muvaffaqiyat(malumot.telefon);
+    } catch (err) {
+      let matn;
+      if (location.protocol === 'file:') matn = 'Telegram’ga yuborish sayt Netlify’ga joylangandan keyin ishlaydi.';
+      else if (err && err.serverdan) matn = err.message;
+      else if (err && err.name === 'AbortError') matn = 'Server javob bermadi.';
+      else matn = 'Internet bilan aloqa yo‘q yoki server ishlamayapti.';
+      xatoKorsat(matn + ' Iltimos, telefon orqali buyurtma bering.', true);
+    } finally {
+      clearTimeout(taymer);
+      yuborilmoqda = false;
+      holat(false);
+    }
+  });
+
   bBer.addEventListener('click', oynaOch);
   oyna.querySelector('.lb-yop').addEventListener('click', oynaYop);
+  document.getElementById('rahmat-yop').addEventListener('click', oynaYop);
   oyna.addEventListener('click', e => { if (e.target === oyna) oynaYop(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && oyna.classList.contains('ochiq')) oynaYop(); });
 

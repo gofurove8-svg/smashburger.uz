@@ -1,0 +1,18 @@
+# Smash burger — Netlify sozlamalari
+
+[build]
+  publish = "."                    # sayt fayllari (index.html) shu papkada
+  functions = "netlify/functions"  # Telegram funksiyasi shu yerda
+
+# Funksiya kodi va shu sozlama fayli brauzerda ochilmasin
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404"
+  status = 404
+  force = true
